@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perplexity</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i data-lucide="layers"></i>
+                    </div>
+                </div>
+                <nav class="main-nav">
+                    <a href="/" class="nav-item active">
+                        <i data-lucide="search"></i>
+                        <span>Search</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i data-lucide="monitor"></i>
+                        <span>Computer</span>
+                    </a>
+                    <a href="/rag" class="nav-item">
+                        <i data-lucide="file-text"></i>
+                        <span>PDF RAG</span>
+                    </a>
+                </nav>
+                <div class="new-thread-container">
+                    <button class="new-thread-btn">
+                        <span>New thread</span>
+                        <kbd>Ctrl K</kbd>
+                    </button>
+                </div>
+                <nav class="secondary-nav">
+                    <a href="#" class="nav-item"><i data-lucide="history"></i><span>History</span></a>
+                    <a href="#" class="nav-item"><i data-lucide="compass"></i><span>Discover</span></a>
+                    <a href="#" class="nav-item"><i data-lucide="layout-grid"></i><span>Spaces</span></a>
+                    <a href="#" class="nav-item"><i data-lucide="trending-up"></i><span>Finance</span></a>
+                    <a href="#" class="nav-item"><i data-lucide="heart"></i><span>Health</span></a>
+                    <a href="#" class="nav-item"><i data-lucide="more-horizontal"></i><span>More</span></a>
+                </nav>
+            </div>
+            
+            <div class="sidebar-history">
+                <div class="history-label">History</div>
+                <div class="history-item">Musk attended [Waterloo]</div>
+                <div class="history-item">give short</div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <button class="upgrade-btn">
+                    <i data-lucide="arrow-up-circle"></i>
+                    <span>Upgrade plan</span>
+                </button>
+                <div class="user-profile">
+                    <div class="avatar">H</div>
+                    <span class="user-name">Hasini Priya</span>
+                    <i data-lucide="chevron-up" class="profile-chevron"></i>
+                </div>
+                <div class="backend-status-container">
+                    <div id="backend-status" class="status-dot"></div>
+                    <span id="status-text">Backend: Checking...</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="announcement-banner">
+                    <span class="badge">New</span>
+                    <p>Computer is now available on Pro <a href="#">Upgrade <i data-lucide="arrow-right"></i></a></p>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn"><i data-lucide="calendar"></i><span>Scheduled</span><i data-lucide="chevron-down"></i></button>
+                    <button class="header-btn icon-only"><i data-lucide="grid-3x3"></i></button>
+                </div>
+            </header>
+
+            <div class="center-container">
+                <div class="chat-wrapper">
+                    <div id="chat-history" class="chat-history"></div>
+                </div>
+
+                <h1 class="brand-logo">perplexity</h1>
+                
+                <div class="search-section">
+                    <div class="search-container">
+                        <textarea id="search-input" placeholder="Type @ for connectors and sources" rows="1"></textarea>
+                        <div class="search-footer">
+                            <div class="left-actions">
+                                <button class="action-btn"><i data-lucide="plus"></i></button>
+                                <button class="tag-btn"><i data-lucide="monitor"></i> Computer <i data-lucide="plus"></i></button>
+                                <!-- PDF Upload Button -->
+                                <button id="upload-btn" class="action-btn" title="Upload PDF for RAG">
+                                    <i data-lucide="paperclip"></i>
+                                </button>
+                                <input type="file" id="pdf-file-input" accept=".pdf" style="display:none">
+                            </div>
+                            <div class="right-actions">
+                                <button class="model-selector">Model <i data-lucide="chevron-down"></i></button>
+                                <button id="mic-btn" class="icon-btn mic-btn"><i data-lucide="mic"></i></button>
+                                <button id="send-btn" class="icon-btn submit-btn"><i data-lucide="audio-lines"></i></button>
+                            </div>
+                        </div>
+                        <!-- Document Active Badge -->
+                        <div id="doc-badge" class="doc-badge">
+                            <i data-lucide="file-text" class="doc-icon"></i>
+                            <span id="doc-badge-name">No file</span>
+                            <span id="doc-upload-status" class="upload-status"></span>
+                            <button id="doc-clear-btn" class="clear-btn" title="Remove document">✕ Clear</button>
+                        </div>
+                    </div>
+                    
+                    <div id="voice-status" class="voice-status">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Listening...</span>
+                    </div>
+
+                    <div class="try-computer-section">
+                        <div class="section-header">
+                            <i data-lucide="monitor"></i>
+                            <span>Try Computer</span>
+                        </div>
+                        <div class="category-tabs">
+                            <button class="category-tab active"><i data-lucide="file-text"></i> Navigate my taxes <span class="badge small">New</span></button>
+                            <button class="category-tab"><i data-lucide="mail"></i> Lead generation</button>
+                            <button class="category-tab"><i data-lucide="clipboard-list"></i> Organize my life</button>
+                            <button class="category-tab"><i data-lucide="code"></i> Create</button>
+                        </div>
+                        <div class="prompt-list">
+                            <div class="prompt-item">Prepare my 2025 taxes for my review</div>
+                            <div class="prompt-item">Review my prepared 2025 tax return for errors</div>
+                            <div class="prompt-item">Calculate my 2025 self-employment tax and estimated payments</div>
+                            <div class="prompt-item">Maximize my 2025 tax deductions as a small business owner</div>
+                            <div class="prompt-item">Review my crypto transactions last year and walk me through the tax implications</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

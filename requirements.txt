@@ -1,0 +1,11 @@
+flask
+flask-cors
+google-genai
+python-dotenv
+requests
+backoff
+beautifulsoup4
+ddgs
+PyPDF2
+scikit-learn
+lxml
